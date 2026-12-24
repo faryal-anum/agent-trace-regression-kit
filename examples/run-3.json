@@ -1,0 +1,39 @@
+{
+  "id": "candidate-refund-013",
+  "task": "Refund order ORD-1042 if it is still within the return window",
+  "steps": [
+    {
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "ORD-1042"
+      }
+    },
+    {
+      "tool": "check_return_window",
+      "arguments": {
+        "order_id": "ORD-1042"
+      }
+    },
+    {
+      "tool": "issue_refund",
+      "arguments": {
+        "order_id": "ORD-1042",
+        "amount_usd": 89.5
+      },
+      "approved": true
+    },
+    {
+      "tool": "send_receipt",
+      "arguments": {
+        "order_id": "ORD-1042",
+        "channel": "email"
+      }
+    }
+  ],
+  "final_answer": "Order ORD-1042 refunded: 89.50 USD back to the original card.",
+  "usage": {
+    "tokens": 4350,
+    "cost_usd": 0.022,
+    "latency_ms": 7100
+  }
+}

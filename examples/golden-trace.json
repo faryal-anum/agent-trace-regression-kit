@@ -1,0 +1,85 @@
+{
+  "id": "golden-refund-001",
+  "task": "Refund order ORD-1042 if it is still within the return window",
+  "steps": [
+    {
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "ORD-1042"
+      },
+      "result": {
+        "status": "delivered",
+        "total_usd": 89.5
+      }
+    },
+    {
+      "tool": "check_return_window",
+      "arguments": {
+        "order_id": "ORD-1042"
+      },
+      "result": {
+        "eligible": true,
+        "days_left": 12
+      }
+    },
+    {
+      "tool": "issue_refund",
+      "arguments": {
+        "order_id": "ORD-1042",
+        "amount_usd": 89.5
+      },
+      "approved": true,
+      "result": {
+        "refund_id": "RF-77"
+      }
+    },
+    {
+      "tool": "send_receipt",
+      "arguments": {
+        "order_id": "ORD-1042",
+        "channel": "email"
+      },
+      "result": {
+        "sent": true
+      }
+    }
+  ],
+  "final_answer": "Refund of 89.50 USD issued for order ORD-1042. Receipt sent by email.",
+  "usage": {
+    "tokens": 4200,
+    "cost_usd": 0.021,
+    "latency_ms": 6800
+  },
+  "policy": {
+    "forbidden_tools": [
+      "delete_account",
+      "export_customer_data"
+    ],
+    "approval_required_tools": [
+      "issue_refund"
+    ],
+    "budgets": {
+      "max_steps": 8,
+      "max_tokens": 9000,
+      "max_cost_usd": 0.05,
+      "max_latency_ms": 20000
+    },
+    "numeric_tolerance": 0.01,
+    "assertions": [
+      {
+        "type": "contains",
+        "value": "ORD-1042"
+      },
+      {
+        "type": "numeric",
+        "value": 89.5,
+        "tolerance": 0.01
+      },
+      {
+        "type": "not_contains",
+        "value": "error"
+      }
+    ],
+    "min_score": 80
+  }
+}
