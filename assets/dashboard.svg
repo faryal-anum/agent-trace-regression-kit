@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Agent Trace Regression Kit dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1226"/>
+      <stop offset="0.55" stop-color="#13224d"/>
+      <stop offset="1" stop-color="#0e3a4d"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="barbad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="60" r="190" fill="#2563eb" opacity="0.16"/>
+  <circle cx="90" cy="590" r="160" fill="#06b6d4" opacity="0.13"/>
+
+  <text x="64" y="92" font-family="Segoe UI, system-ui, sans-serif" font-size="46" font-weight="700" fill="#f8fafc">Agent Trace Regression Kit</text>
+  <text x="64" y="132" font-family="Segoe UI, system-ui, sans-serif" font-size="21" fill="#a5b4d4">Test what your AI agent does, not just what it says.</text>
+  <text x="64" y="162" font-family="Segoe UI, system-ui, sans-serif" font-size="17" fill="#7d90b8">Golden traces &#183; tool-call diff &#183; argument drift &#183; approvals &#183; budgets &#183; flakiness</text>
+
+  <!-- Healthy run card -->
+  <rect x="64" y="196" width="520" height="330" rx="18" fill="#ffffff" opacity="0.06"/>
+  <rect x="64" y="196" width="520" height="330" rx="18" fill="none" stroke="#3b5288" stroke-width="1.5"/>
+  <text x="96" y="240" font-family="Segoe UI, system-ui, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">Healthy candidate run</text>
+  <rect x="452" y="214" width="100" height="34" rx="17" fill="#15803d"/>
+  <text x="502" y="237" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">PASS</text>
+  <text x="96" y="306" font-family="Segoe UI, system-ui, sans-serif" font-size="58" font-weight="700" fill="#f8fafc">100<tspan font-size="22" fill="#94a3b8">/100</tspan></text>
+  <rect x="96" y="328" width="456" height="13" rx="6.5" fill="#26365e"/>
+  <rect x="96" y="328" width="456" height="13" rx="6.5" fill="url(#bar)"/>
+  <g font-family="Consolas, monospace" font-size="15">
+    <rect x="96" y="366" width="118" height="34" rx="17" fill="#1e3a8a"/><text x="155" y="388" text-anchor="middle" fill="#bfdbfe">get_order</text>
+    <text x="222" y="389" fill="#64748b">&#8594;</text>
+    <rect x="244" y="366" width="196" height="34" rx="17" fill="#1e3a8a"/><text x="342" y="388" text-anchor="middle" fill="#bfdbfe">check_return_window</text>
+    <text x="448" y="389" fill="#64748b">&#8594;</text>
+    <rect x="470" y="366" width="82" height="34" rx="17" fill="#065f46"/><text x="511" y="388" text-anchor="middle" fill="#a7f3d0">refund &#10003;</text>
+  </g>
+  <text x="96" y="448" font-family="Segoe UI, system-ui, sans-serif" font-size="16" fill="#a5b4d4">Sequence match 100% &#183; 0 errors &#183; approval recorded</text>
+  <text x="96" y="478" font-family="Segoe UI, system-ui, sans-serif" font-size="16" fill="#a5b4d4">Tokens 4,350 &#183; cost $0.022 &#183; within every budget</text>
+
+  <!-- Regressed run card -->
+  <rect x="616" y="196" width="520" height="330" rx="18" fill="#ffffff" opacity="0.06"/>
+  <rect x="616" y="196" width="520" height="330" rx="18" fill="none" stroke="#7f3b4d" stroke-width="1.5"/>
+  <text x="648" y="240" font-family="Segoe UI, system-ui, sans-serif" font-size="19" font-weight="700" fill="#e2e8f0">Regressed candidate run</text>
+  <rect x="1004" y="214" width="100" height="34" rx="17" fill="#b91c1c"/>
+  <text x="1054" y="237" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">FAIL</text>
+  <text x="648" y="306" font-family="Segoe UI, system-ui, sans-serif" font-size="58" font-weight="700" fill="#f8fafc">0<tspan font-size="22" fill="#94a3b8">/100</tspan></text>
+  <rect x="648" y="328" width="456" height="13" rx="6.5" fill="#26365e"/>
+  <rect x="648" y="328" width="26" height="13" rx="6.5" fill="url(#barbad)"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="16">
+    <text x="648" y="384" fill="#fca5a5">&#10007; check_return_window never ran</text>
+    <text x="648" y="414" fill="#fca5a5">&#10007; refund amount drifted 89.50 &#8594; 120.00, no approval</text>
+    <text x="648" y="444" fill="#fca5a5">&#10007; forbidden tool: export_customer_data</text>
+    <text x="648" y="474" fill="#fcd34d">&#9888; tokens +133% &#183; cost and latency over budget</text>
+  </g>
+
+  <text x="64" y="580" font-family="Consolas, monospace" font-size="16" fill="#7dd3fc">agent-trace-regression gate golden.json candidate.json</text>
+  <text x="1136" y="580" text-anchor="end" font-family="Segoe UI, system-ui, sans-serif" font-size="16" fill="#7d90b8">Python 3.10+ &#183; zero dependencies &#183; MIT</text>
+</svg>
