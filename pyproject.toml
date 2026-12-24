@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trace-regression-kit"
+version = "1.0.0"
+description = "Regression testing for AI agents: golden trace comparison, tool-call sequence diff, argument drift, approval and budget checks, flakiness scoring and a CI release gate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Faryal Anum" }]
+keywords = [
+  "ai-agents",
+  "agent-testing",
+  "llm-testing",
+  "regression-testing",
+  "tool-calling",
+  "agent-evaluation",
+  "flakiness",
+  "guardrails",
+  "software-testing",
+  "ci",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+agent-trace-regression = "agent_trace_regression.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faryal-anum/agent-trace-regression-kit"
+Repository = "https://github.com/faryal-anum/agent-trace-regression-kit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
